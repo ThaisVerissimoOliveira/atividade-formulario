@@ -1,0 +1,118 @@
+<!-- HEADER -->
+<div class="header">
+  <h1>Sistema de Matrícula Acadêmica</h1>
+  <span>Cadastro de Aluno</span>
+</div>
+
+<!-- CARD -->
+<div class="container">
+
+  <div class="titulo">
+    Formulário de Matrícula
+  </div>
+
+  <form #meuForm="ngForm" (ngSubmit)="onSubmit(meuForm)">
+
+    <div class="form-grid">
+
+      <!-- Nome -->
+      <div class="form-group">
+        <label>Nome Completo *</label>
+        <input type="text" name="nome" ngModel required minlength="3" #nome="ngModel">
+        <div class="erro" *ngIf="nome.invalid && (nome.touched || nome.dirty)">
+          Nome inválido (mínimo 3 caracteres)
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>E-mail *</label>
+        <input type="email" name="email" ngModel required email #email="ngModel">
+        <div class="erro" *ngIf="email.invalid && (email.touched || email.dirty)">
+          E-mail inválido
+        </div>
+      </div>
+
+      <!-- Idade -->
+      <div class="form-group">
+        <label>Idade *</label>
+        <input type="number" name="idade" ngModel required min="18" #idade="ngModel">
+        <div class="erro" *ngIf="idade.invalid && (idade.touched || idade.dirty)">
+          Idade mínima é 18 anos
+        </div>
+      </div>
+
+      <!-- Gênero -->
+      <div class="form-group">
+        <label>Gênero *</label>
+        <select name="genero" ngModel required #genero="ngModel">
+          <option value="">Selecione</option>
+          <option value="f">Feminino</option>
+          <option value="m">Masculino</option>
+          <option value="o">Outro</option>
+        </select>
+      </div>
+
+      <!-- Senha -->
+      <div class="form-group">
+        <label>Senha *</label>
+        <input type="password" name="senha" ngModel required minlength="6" #senha="ngModel">
+        <div class="erro" *ngIf="senha.invalid && (senha.touched || senha.dirty)">
+          Senha inválida (mínimo 6 caracteres)
+        </div>
+      </div>
+
+      <!-- Confirmar Senha -->
+      <div class="form-group">
+        <label>Confirmar Senha *</label>
+        <input type="password" name="confirmar" ngModel required #confirmar="ngModel">
+        <div class="erro" *ngIf="(confirmar.value !== senha.value) && (confirmar.touched || confirmar.dirty)">
+          Senhas não conferem
+        </div>
+      </div>
+
+      <!-- Cidade -->
+      <div class="form-group full">
+        <label>Cidade *</label>
+        <select name="cidade" ngModel required #cidade="ngModel">
+          <option value="">Selecione</option>
+          <option>Colatina</option>
+          <option>Marilândia</option>
+          <option>Linhares</option>
+          <option>Vitória</option>
+          <option>Serra</option>
+          <option>Baixo Guandu</option>
+          <option>Outra</option>
+        </select>
+      </div>
+
+      <!-- Termos -->
+      <div class="form-group full termos">
+        <label>
+          <input type="checkbox" name="termos" ngModel required #termos="ngModel">
+          Aceito os termos *
+        </label>
+      </div>
+
+      <!-- Botão -->
+      <div class="form-group full">
+        <button type="submit" [disabled]="meuForm.invalid">
+          Cadastrar
+        </button>
+      </div>
+
+    </div>
+
+  </form>
+
+  <!-- Resultado -->
+  <div class="resultado" *ngIf="dados">
+    <h2>Dados cadastrados:</h2>
+    <p><strong>Nome:</strong> {{ dados.nome }}</p>
+    <p><strong>Email:</strong> {{ dados.email }}</p>
+    <p><strong>Idade:</strong> {{ dados.idade }}</p>
+    <p><strong>Gênero:</strong> {{ dados.genero }}</p>
+    <p><strong>Cidade:</strong> {{ dados.cidade }}</p>
+  </div>
+
+</div>
